@@ -1,0 +1,24 @@
+Krikbuzz Live - Quick Pointer
+==============================
+
+All run instructions, environment variables, API contract details, scaling
+steps, and troubleshooting notes live in README.md to avoid drift.
+
+Quick start from the repository root:
+
+  npm run install:all
+  npm run dev:server     # Backend API + WS + simulator on http://localhost:3001
+  npm run dev:client     # Frontend web app on http://localhost:5173
+
+Production build (single server on http://localhost:3001):
+
+  npm run build
+  npm start
+
+Tests:
+
+  npm test               # Unit tests
+  npm run test:contract  # API contract + 50-client WS & multi-edition tests
+  node tests/load.js     # Standalone latency benchmark (p50/p95/max)
+
+See README.md for full documentation.
