@@ -14,6 +14,5 @@ data/*.db*
 *.tsbuildinfo
 *.log
 .DS_Store
-Thumbs.db
-test-results/
-playwright-report/
+
+
