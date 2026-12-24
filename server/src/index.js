@@ -100,13 +100,24 @@ export async function createServer(options = {}) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (isMain) {
   createServer().then(({ server, pubsub }) => {
-    server.listen(config.port, () => {
+    server.listen(config.port, '0.0.0.0', () => {
       const ai = getAIStatus();
-      console.log(`\n🏏 Krikbuzz Live server running on http://localhost:${config.port}`);
+      console.log(`\n🏏 Krikbuzz Live server running on http://0.0.0.0:${config.port}`);
       console.log(`   WS endpoint:  ws://localhost:${config.port}/ws?matchId=demo&since=0`);
       console.log(`   Pub/Sub mode: ${pubsub.mode} (${config.instanceId})`);
       console.log(`   AI mode:      ${ai.provider}`);
+      console.log(`   DB path:      ${config.dbPath}`);
       console.log(`   Admin email:  ${config.adminEmail} (password set via ADMIN_PASSWORD or generated on first boot)\n`);
     });
   });
+}
+
+// Lazy serverless handler export for platforms that import this module instead of running CMD
+let serverlessAppPromise = null;
+export default async function handler(req, res) {
+  if (!serverlessAppPromise) {
+    serverlessAppPromise = createServer({ autoSimulate: false }).then((srv) => srv.app);
+  }
+  const app = await serverlessAppPromise;
+  return app(req, res);
 }

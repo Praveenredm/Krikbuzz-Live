@@ -52,6 +52,10 @@ export function resolveJwtSecret(env = process.env) {
 const resolvedJwtSecret = resolveJwtSecret(process.env);
 const envAdminPassword = (process.env.ADMIN_PASSWORD || '').trim();
 
+const defaultDbPath = process.env.VERCEL
+  ? path.join('/tmp', 'krikbuzz.db')
+  : path.join(ROOT_DIR, 'data', 'krikbuzz.db');
+
 export const config = {
   port: Number(process.env.PORT || 3001),
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -59,7 +63,7 @@ export const config = {
   jwtExpiresInSec: Number(process.env.JWT_EXPIRES_IN_SEC || 60 * 60 * 24 * 7),
   dbPath: process.env.DB_PATH
     ? path.resolve(ROOT_DIR, process.env.DB_PATH)
-    : path.join(ROOT_DIR, 'data', 'krikbuzz.db'),
+    : defaultDbPath,
   adminEmail: (process.env.ADMIN_EMAIL || 'admin@krikbuzz.live').toLowerCase(),
   adminPassword: envAdminPassword || null, // null triggers random one-time generation on first DB seed
   adminName: process.env.ADMIN_NAME || 'Match Admin',
