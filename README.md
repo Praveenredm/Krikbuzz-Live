@@ -2,6 +2,8 @@
 
 A real-time, mobile-first cricket match centre with AI ball-by-ball commentary, over predictions, live leaderboard, moderated fan chat, grounded match Q&A, offline PWA scorecard, wicket push notifications, and voice "Ask the Match".
 
+For system diagrams, data model, replay/reset internals, AI guardrails, and the 100k-fan scaling plan, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Quick Start
 
 **Prerequisites:** Node.js `>= 22.5.0` (uses built-in `node:sqlite`).
